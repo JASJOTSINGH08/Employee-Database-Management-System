@@ -1,49 +1,184 @@
-# Getting Started with Create React App
+# Employee Database Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack web application for managing employee data with a React frontend and Express.js backend connected to MySQL database.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- ✨ **Modern UI**: Clean, responsive design with dark/light mode toggle
+- 📊 **Analytics Dashboard**: Interactive charts showing employee statistics
+- 👥 **Employee Management**: Full CRUD operations for employee data
+- 🎯 **Subject Tracking**: Manage employee skills and subjects
+- 🌙 **Dark Mode**: Smooth theme switching with persistent preferences
+- 📱 **Responsive Design**: Works on desktop, tablet, and mobile devices
+- 🔄 **Real-time Updates**: Live data synchronization with backend
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
+- React 18 with Hooks
+- Tailwind CSS for styling
+- Framer Motion for animations
+- Recharts for data visualization
+- Axios for API communication
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
+- Node.js with Express.js
+- MySQL database
+- Connection pooling for performance
+- Transaction-based operations
+- CORS enabled for cross-origin requests
 
-### `npm test`
+## Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Before running this application, make sure you have:
 
-### `npm run build`
+1. **Node.js** (v14 or higher) - [Download here](https://nodejs.org/)
+2. **MySQL** (v8.0 or higher) - [Download here](https://dev.mysql.com/downloads/)
+3. **npm** or **yarn** package manager
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Database Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Install and start MySQL server**
+   - Make sure MySQL is running on your system
+   - Default port should be 3306
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. **Create the database and tables**
+   - Open MySQL command line or MySQL Workbench
+   - Run the SQL script provided in `database_setup.sql`:
+   ```sql
+   source /path/to/your/project/database_setup.sql
+   ```
+   
+   Or manually execute the contents of `database_setup.sql`
 
-### `npm run eject`
+3. **Configure database connection**
+   - Open `server.js`
+   - Update the database configuration:
+   ```javascript
+   const dbConfig = {
+     host: 'localhost',
+     user: 'root',
+     password: 'your_mysql_password', // Add your MySQL password
+     database: 'employee_db',
+     // ... other config
+   };
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Installation & Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. **Clone and navigate to the project**
+   ```bash
+   cd "path/to/employee_database"
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. **Start the backend server**
+   ```bash
+   node server.js
+   ```
+   - Backend will run on http://localhost:5000
+   - You should see "Database connected successfully" if MySQL is configured correctly
 
-## Learn More
+4. **Start the frontend (in a new terminal)**
+   ```bash
+   npm start
+   ```
+   - Frontend will run on http://localhost:3000
+   - The app will automatically open in your browser
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Usage
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Employee Management
+- **View Employees**: Browse all employees in a card-based layout
+- **Add Employee**: Click "Add Employee" to create new employee records
+- **Edit Employee**: Click the edit icon on any employee card
+- **Delete Employee**: Click the delete icon (with confirmation)
+- **Search**: Use the search bar to find employees by name, email, or department
+
+### Analytics Dashboard
+- **Department Distribution**: Pie chart showing employee count by department
+- **Salary Analysis**: Bar chart displaying salary ranges
+- **Monthly Trends**: Line chart showing hiring trends over time
+- **Toggle Views**: Switch between different chart types and metrics
+
+### Dark Mode
+- **Theme Toggle**: Click the moon/sun icon in the navigation bar
+- **Persistent Storage**: Your theme preference is saved automatically
+- **System Integration**: Respects your system's dark mode preference on first visit
+
+## Project Structure
+
+```
+employee_database/
+├── public/                 # Static assets
+├── src/
+│   ├── components/        # Reusable UI components
+│   │   ├── ChartCard.jsx
+│   │   ├── EditModal.jsx
+│   │   ├── EmployeeCard.jsx
+│   │   └── Navbar.jsx
+│   ├── pages/            # Main page components
+│   │   ├── AnalyticsDashboard.jsx
+│   │   └── EmployeeDatabase.jsx
+│   ├── utils/            # Utility functions and API
+│   │   ├── api.js
+│   │   └── motion.js
+│   ├── data/             # Sample data (legacy)
+│   │   └── employeeData.js
+│   └── context/          # React Context providers
+│       └── DarkModeContext.jsx
+├── server.js             # Express backend server
+├── database_setup.sql    # MySQL database schema
+└── package.json          # Dependencies and scripts
+```
+
+## API Endpoints
+
+- `GET /api/employees` - Fetch all employees
+- `GET /api/employees/:id` - Fetch single employee
+- `POST /api/employees` - Create new employee
+- `PUT /api/employees/:id` - Update employee
+- `DELETE /api/employees/:id` - Delete employee
+- `GET /api/health` - Health check
+
+## Troubleshooting
+
+### Database Connection Issues
+- Ensure MySQL is running and accessible
+- Check username/password in `server.js`
+- Verify database `employee_db` exists
+- Check firewall settings for port 3306
+
+### Port Conflicts
+- Frontend default: http://localhost:3000
+- Backend default: http://localhost:5000
+- Change ports in the respective configuration files if needed
+
+### Missing Dependencies
+```bash
+npm install
+```
+
+### CORS Issues
+- Backend includes CORS middleware
+- Check API_BASE_URL in frontend if needed
+
+## Development
+
+To contribute to this project:
+
+1. Make sure all dependencies are installed
+2. Follow the existing code style and structure
+3. Test both frontend and backend functionality
+4. Ensure database operations work correctly
+
+## License
+
+This project is for educational purposes.
 
 ### Code Splitting
 
